@@ -11,5 +11,13 @@ resource "aws_directory_service_radius_settings" "directory_service_radius_setti
   shared_secret           = each.value.shared_secret
   region                  = each.value.region
   use_same_username       = each.value.use_same_username
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 

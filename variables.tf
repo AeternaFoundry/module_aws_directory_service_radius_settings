@@ -13,6 +13,9 @@ Required:
 Optional:
     - region
     - use_same_username
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -26,6 +29,10 @@ EOT
     shared_secret           = string
     region                  = optional(string)
     use_same_username       = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
